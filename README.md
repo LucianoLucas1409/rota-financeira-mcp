@@ -2,6 +2,10 @@
 
 Etapa 1 de `rota-financeira-mcp`: assistente local de consulta para uma agência de viagens. Interface em português, dados fictícios, sem autenticação ou serviços pagos. Referência **25/09/2026**, moeda **USD**. Não houve consulta nova à Plaid.
 
+[Abrir o Rota Financeira publicado no Lovable](https://rota-financeira-mcp.lovable.app)
+
+[Acessar a especificação enviada ao Lovable](LOVABLE.md)
+
 ## Executar
 
 ```sh
@@ -14,7 +18,7 @@ Aplicação em TanStack Start, React e TypeScript. Os filtros são preservados n
 
 ## Fonte de cada dado
 
-A fonte é a transcrição fornecida pelo usuário do **guia DIO, páginas 20–21 e 26**; não foi disponibilizado o PDF ou seu endereço para conferência independente. Os grupos são didáticos.
+As contas e as movimentações foram transcritas das páginas 20–21 e 26 do guia prático da DIO. Os grupos são didáticos. [Consultar o guia usado no desafio](https://hermes.dio.me/files/assets/0e56ff91-f2bd-4f37-bd37-a330f5a844f2.pdf).
 
 | Conta | Saldo atual / dívida (USD) | Disponível (USD) |
 |---|---:|---:|
@@ -64,9 +68,7 @@ Instale `uv` e configure no cliente MCP: `command: "uvx"`, `args: ["mcp-server-p
 
 ### Pluggy
 
-Como exemplo externo, há o servidor comunitário [lefranchi/mcp-pluggy](https://github.com/lefranchi/mcp-pluggy), não incluído nem testado aqui. Clone-o em uma pasta separada, instale as dependências e compile seguindo seu README. No cliente MCP use `command: "node"`, `args: ["/caminho/absoluto/mcp-pluggy/dist/index.js"]`. Forneça pelo ambiente privado **PLUGGY_CLIENT_ID**, **PLUGGY_CLIENT_SECRET** e **PLUGGY_ITEM_IDS**. Nunca coloque credenciais ou IDs reais em arquivos versionados. Consulte também as [orientações de segurança Pluggy](https://docs.pluggy.ai/en/docs/security/credentials).
-
-Nenhum desses serviços foi conectado. Integração bancária futura exige autorização, tratamento seguro e adaptação explícita de dados; fica fora desta etapa. Em Lovable, segredos futuros pertencem a Project Settings → Secrets, não a arquivos públicos ou variáveis VITE_.
+No Codex, adicione um servidor MCP do tipo Streamable HTTP chamado `pluggy` com a URL `https://mcp.pluggy.ai/mcp`. A consulta pública de documentação funciona sem chave. Em uma nova sessão, confira `/mcp` e pergunte o que é um Item. Neste projeto, a ferramenta `search_docs` retornou as páginas de visão geral e de Item. A Pluggy forneceu a documentação. Os valores da carteira vêm da amostra do guia. [Documentação oficial do MCP da Pluggy](https://docs.pluggy.ai/pt/docs/developer-tools/mcp).
 
 ## Filtro inclusivo e cálculos
 
@@ -80,4 +82,4 @@ Amostra de quatro contas e cinco movimentações. Sem tempo real, credenciais, t
 
 ## Testes
 
-`src/test/finance.test.ts` cobre identidade das bases, posições, soma, KFC, Checking, Saving, datas inclusivas, pendentes, entradas e mensagens de exceção. `src/test/app-routing.test.tsx` cobre a página inicial. A revisão visual e o teste do MCP Python devem ser registrados apenas depois de executados; a presença dos arquivos não comprova integração externa.
+`src/test/finance.test.ts` cobre identidade das bases, posições, soma, KFC, Checking, Saving, datas inclusivas, pendentes, entradas e mensagens de exceção. `src/test/app-routing.test.tsx` cobre a página inicial. O exportador Python foi executado e retornou quatro contas e cinco transações via MCP local.
