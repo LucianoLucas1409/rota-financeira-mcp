@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Rota Financeira
+- Consume the root dados.js export through src/lib/finance.ts; the Python exporter owns that destination so the UI and optional stdio MCP share one sample.
+- Keep financial arithmetic in integer cents and pure functions with tests; preserve null availability and separate deposits, card debt, and known credit.
+- Keep the demonstration browser-local with rule-based answers; the optional Python MCP is a separate development process, not a hosted endpoint.
+- Store applied account/date filters in route search parameters so inclusive queries can be reopened consistently.
